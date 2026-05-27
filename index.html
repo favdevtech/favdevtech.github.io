@@ -4,31 +4,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>favdevtech | Portfolio</title>
+    <title>Leo Chen | Portfolio</title>
 
     <!-- SEO Meta Tags -->
     <meta name="description"
-        content="Portfolio of favdev tech, a System Engineer and Full Stack Developer specialized in Java, Spring Boot, Angular, and Microservices. Explore projects, skills, and professional experience.">
+        content="Portfolio of Leo Chen, a Senior Software Engineer with 10+ years of experience designing and scaling full-stack applications across SaaS, legal-tech, blockchain, and AI-enabled platforms.">
     <meta name="keywords"
-        content="favdev tech, Software Developer, System Engineer, Java Developer, Spring Boot, Angular, Portfolio, Full Stack Web Developer, Tata Consultancy Services, Microservices">
-    <meta name="author" content="favdev tech">
+        content="Leo Chen, Senior Software Engineer, Full Stack Developer, JavaScript, TypeScript, PHP, Python, React, Vue, Next.js, Laravel, Node.js, .NET Core, AWS, Docker, Kubernetes, CI/CD, Microservices">
+    <meta name="author" content="Leo Chen">
     <meta name="robots" content="index, follow">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://favdevtech.github.io/">
-    <meta property="og:title" content="favdev tech | System Engineer & Developer Portfolio">
+    <meta property="og:title" content="Leo Chen | Senior Software Engineer Portfolio">
     <meta property="og:description"
-        content="Explore the portfolio of favdev tech, specializing in scalable microservices, Java, Spring Boot, and modern frontend development with Angular.">
+        content="Explore the portfolio of Leo Chen, a Senior Software Engineer with 10+ years of experience across SaaS, legal-tech, blockchain, and AI-enabled platforms.">
     <!-- Using one of your project images as a preview placeholder -->
     <meta property="og:image" content="https://favdevtech.github.io/img/icon/meta.png">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://favdevtech.github.io/">
-    <meta property="twitter:title" content="favdev tech | System Engineer & Developer Portfolio">
+    <meta property="twitter:title" content="Leo Chen | Senior Software Engineer Portfolio">
     <meta property="twitter:description"
-        content="Explore the portfolio of favdev tech, specializing in scalable microservices, Java, Spring Boot, and modern frontend development with Angular.">
+        content="Explore the portfolio of Leo Chen, a Senior Software Engineer with 10+ years of experience across SaaS, legal-tech, blockchain, and AI-enabled platforms.">
     <meta property="twitter:image" content="https://favdevtech.github.io/img/icon/meta.png">
 
     <link rel="apple-touch-icon" sizes="180x180" href="./img/favicon_io/apple-touch-icon.png" />
@@ -65,11 +65,26 @@
                     animation: {
                         'float': 'float 6s ease-in-out infinite',
                         'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                        'slide-down': 'slideDown 0.6s ease-out forwards',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
                     },
                     keyframes: {
                         float: {
                             '0%, 100%': { transform: 'translateY(0)' },
                             '50%': { transform: 'translateY(-10px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 0 0 rgba(59, 130, 246, 0.4)' },
+                            '50%': { boxShadow: '0 0 0 12px rgba(59, 130, 246, 0)' },
+                        },
+                        slideDown: {
+                            '0%': { opacity: '0', transform: 'translateY(-20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
                         }
                     }
                 }
@@ -109,16 +124,65 @@
 
         /* Gradient Text */
         .text-gradient {
-            background: linear-gradient(to right, #3b82f6, #8b5cf6);
+            background: linear-gradient(120deg, #3b82f6, #8b5cf6, #06b6d4, #3b82f6);
+            background-size: 300% 300%;
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
+            animation: gradientShift 6s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Hero engineer-style background photo */
+        .hero-bg-photo {
+            position: absolute;
+            inset: 0;
+            background-image: url('./img/bg.jpeg');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            z-index: 0;
+            animation: heroKenBurns 26s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroKenBurns {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.06); }
+        }
+
+        .hero-bg-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background:
+                linear-gradient(135deg,
+                    rgba(248, 250, 252, 0.94) 0%,
+                    rgba(241, 245, 249, 0.72) 42%,
+                    rgba(239, 246, 255, 0.6) 100%);
+        }
+
+        .dark .hero-bg-photo {
+            filter: brightness(0.42) saturate(1.2);
+        }
+
+        .dark .hero-bg-overlay {
+            background:
+                linear-gradient(135deg,
+                    rgba(15, 23, 42, 0.94) 0%,
+                    rgba(15, 23, 42, 0.82) 40%,
+                    rgba(30, 58, 138, 0.35) 100%);
         }
 
         /* Blob Animation Background */
         .blob {
             position: absolute;
             filter: blur(40px);
-            z-index: -1;
+            z-index: 2;
             opacity: 0.4;
             animation: move 10s infinite alternate;
         }
@@ -160,15 +224,260 @@
             transform: scaleX(1);
             transform-origin: bottom left;
         }
+
+        /* Scroll progress */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #06b6d4);
+            z-index: 100;
+            transition: width 0.1s linear;
+        }
+
+        /* Hero grid background */
+        .hero-grid {
+            background-image:
+                linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+        }
+
+        .dark .hero-grid {
+            background-image:
+                linear-gradient(rgba(59, 130, 246, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.08) 1px, transparent 1px);
+        }
+
+        /* Typing cursor */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s step-end infinite;
+            color: #3b82f6;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* Hero stagger entrance */
+        .hero-animate > * {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .hero-animate > *:nth-child(1) { animation-delay: 0.1s; }
+        .hero-animate > *:nth-child(2) { animation-delay: 0.25s; }
+        .hero-animate > *:nth-child(3) { animation-delay: 0.4s; }
+        .hero-animate > *:nth-child(4) { animation-delay: 0.55s; }
+        .hero-animate > *:nth-child(5) { animation-delay: 0.7s; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Stat cards */
+        .stat-card {
+            backdrop-filter: blur(8px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(59, 130, 246, 0.25);
+        }
+
+        /* Timeline draw animation */
+        .timeline-line {
+            transform-origin: top;
+            transform: scaleY(0);
+            transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .timeline-line.visible {
+            transform: scaleY(1);
+        }
+
+        .timeline-dot {
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        /* Experience card shine */
+        .exp-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exp-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.06), transparent);
+            transition: left 0.6s ease;
+            pointer-events: none;
+        }
+
+        .exp-card:hover::before {
+            left: 120%;
+        }
+
+        /* Project card glow */
+        .project-card {
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease, border-color 0.3s ease;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 20px 40px -12px rgba(59, 130, 246, 0.2);
+        }
+
+        .project-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(139, 92, 246, 0.08));
+            pointer-events: none;
+        }
+
+        .project-card:hover::after {
+            opacity: 1;
+        }
+
+        /* Skill bar */
+        .skill-bar-track {
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(148, 163, 184, 0.25);
+            overflow: hidden;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            width: 0;
+            transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .skill-bar-fill.animated {
+            width: var(--fill);
+        }
+
+        /* Skill icon float on hover */
+        .skill-icon-card {
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+
+        .skill-icon-card:hover {
+            transform: translateY(-6px) scale(1.05);
+        }
+
+        .skill-icon-card:hover i {
+            animation: iconBounce 0.5s ease;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Floating tech badges */
+        .tech-badge {
+            animation: floatBadge 4s ease-in-out infinite;
+        }
+
+        .tech-badge:nth-child(2) { animation-delay: 0.8s; }
+        .tech-badge:nth-child(3) { animation-delay: 1.6s; }
+        .tech-badge:nth-child(4) { animation-delay: 2.4s; }
+
+        @keyframes floatBadge {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+
+        /* Nav scroll state */
+        nav.nav-scrolled {
+            box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark nav.nav-scrolled {
+            box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Back to top */
+        #back-to-top {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(16px);
+            transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+        }
+
+        #back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Section title underline */
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            margin: 12px auto 0;
+            border-radius: 2px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            transform: scaleX(0);
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .section-title.visible::after {
+            transform: scaleX(1);
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .hero-animate > * {
+                opacity: 1;
+                animation: none;
+            }
+
+            .skill-bar-fill {
+                width: var(--fill) !important;
+            }
+
+            .hero-bg-photo {
+                animation: none !important;
+                transform: none !important;
+            }
+        }
     </style>
 </head>
 
 <body
     class="bg-gray-50 text-gray-900 dark:bg-slate-900 dark:text-gray-100 transition-colors duration-300 font-sans selection:bg-primary selection:text-white">
 
+    <div id="scroll-progress" aria-hidden="true"></div>
+
     <!-- Navigation -->
-    <nav
-        class="fixed w-full z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-gray-200 dark:border-slate-800 transition-colors duration-300">
+    <nav id="navbar"
+        class="fixed w-full z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-gray-200 dark:border-slate-800 transition-all duration-300 animate-slide-down">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <!-- Logo -->
@@ -236,45 +545,83 @@
     </nav>
 
     <!-- Hero Section -->
-    <section id="about" class="relative flex items-center justify-center pt-16 overflow-hidden" style="height: 520px;">
+    <section id="about" class="relative flex items-center justify-center pt-16 overflow-hidden min-h-[580px]">
+        <!-- Tech / engineering background -->
+        <div class="hero-bg-photo" role="img" aria-label="Abstract technology network background"></div>
+        <div class="hero-bg-overlay" aria-hidden="true"></div>
+        <!-- Animated grid -->
+        <div class="hero-grid absolute inset-0 z-[2] pointer-events-none"></div>
+
         <!-- Background Blobs -->
         <div class="blob bg-blue-300 w-64 h-64 rounded-full top-20 left-10 dark:bg-blue-900 animate-float"></div>
         <div
-            class="blob bg-purple-300 w-72 h-72 rounded-full bottom-20 right-10 dark:bg-purple-900 animation-delay-2000 animate-float-delayed">
+            class="blob bg-purple-300 w-72 h-72 rounded-full bottom-20 right-10 dark:bg-purple-900 animate-float-delayed">
+        </div>
+        <div class="blob bg-cyan-300 w-48 h-48 rounded-full top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 dark:bg-cyan-900 opacity-20 animate-float"
+            style="animation-delay: 1.5s;"></div>
+
+        <!-- Floating tech badges -->
+        <div class="hidden lg:block absolute top-28 left-[8%] tech-badge px-3 py-1.5 rounded-full bg-white/80 dark:bg-slate-800/80 backdrop-blur text-xs font-semibold text-primary border border-primary/20 shadow-lg">
+            <i class="fab fa-react mr-1"></i> React
+        </div>
+        <div class="hidden lg:block absolute top-40 right-[10%] tech-badge px-3 py-1.5 rounded-full bg-white/80 dark:bg-slate-800/80 backdrop-blur text-xs font-semibold text-secondary border border-secondary/20 shadow-lg">
+            <i class="fab fa-node-js mr-1"></i> Node.js
+        </div>
+        <div class="hidden lg:block absolute bottom-32 left-[12%] tech-badge px-3 py-1.5 rounded-full bg-white/80 dark:bg-slate-800/80 backdrop-blur text-xs font-semibold text-cyan-600 border border-cyan-500/20 shadow-lg">
+            <i class="fas fa-cloud mr-1"></i> AWS
+        </div>
+        <div class="hidden lg:block absolute bottom-28 right-[14%] tech-badge px-3 py-1.5 rounded-full bg-white/80 dark:bg-slate-800/80 backdrop-blur text-xs font-semibold text-purple-600 border border-purple-500/20 shadow-lg">
+            <i class="fas fa-robot mr-1"></i> AI/LLM
         </div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-            <div data-aos="fade-up" data-aos-duration="1000">
-                <h2 class="text-sm uppercase tracking-widest text-primary font-semibold mb-4 tracking-wider">AI-Powered
-                    Full Stack Developer</h2>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center py-12">
+            <div class="hero-animate">
+                <p class="text-sm uppercase tracking-widest text-primary font-semibold mb-4">
+                    <span id="typed-role" class="typing-cursor"></span>
+                </p>
                 <h1
-                    class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight hover:scale-[1.01] transition-transform duration-500 cursor-default">
-                    Hi, I'm <span class="text-gradient hover:text-blue-500 transition-colors">Leo</span>
+                    class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight">
+                    Hi, I'm <span class="text-gradient">Leo Chen</span>
                 </h1>
                 <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-600 dark:text-gray-300 leading-relaxed">
-                    As a seasoned full-stack developer with over 10+ years of experience, I have successfully
-                    contributed to the development and maintenance of cutting-edge web .
+                    Senior Full-Stack Software Engineer with 10+ years of experience building, modernizing, and scaling production applications across SaaS, legal-tech, nonprofit technology, blockchain, and AI-enabled platforms.
                 </p>
 
-                <div class="mt-8 mb-2 justify-center flex">
+                <!-- Stats -->
+                <div class="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
+                    <div class="stat-card p-4 rounded-xl bg-white/60 dark:bg-slate-800/60 border border-gray-200/60 dark:border-slate-700/60">
+                        <p class="text-3xl font-bold text-primary"><span class="counter" data-target="10">0</span>+</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Years Experience</p>
+                    </div>
+                    <div class="stat-card p-4 rounded-xl bg-white/60 dark:bg-slate-800/60 border border-gray-200/60 dark:border-slate-700/60">
+                        <p class="text-3xl font-bold text-secondary"><span class="counter" data-target="4">0</span></p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Companies</p>
+                    </div>
+                    <div class="stat-card p-4 rounded-xl bg-white/60 dark:bg-slate-800/60 border border-gray-200/60 dark:border-slate-700/60">
+                        <p class="text-3xl font-bold text-cyan-500"><span class="counter" data-target="15">0</span>+</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Tech Stack</p>
+                    </div>
+                    <div class="stat-card p-4 rounded-xl bg-white/60 dark:bg-slate-800/60 border border-gray-200/60 dark:border-slate-700/60">
+                        <p class="text-3xl font-bold text-purple-500"><span class="counter" data-target="6">0</span>+</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Projects</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 mb-2 justify-center flex flex-wrap gap-3">
                     <a href="./img/Leo-resume.pdf" target="_blank"
-                        class="inline-flex items-center px-8 py-3 border border-transparent text-base font-medium rounded-full text-white bg-gradient-to-r from-primary to-blue-600 hover:from-blue-600 hover:to-primary transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1">
+                        class="inline-flex items-center px-8 py-3 border border-transparent text-base font-medium rounded-full text-white bg-gradient-to-r from-primary to-blue-600 hover:from-blue-600 hover:to-primary transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1 hover:scale-105">
                         <i class="fas fa-file-alt mr-2"></i> View Resume
                     </a>
-                    <a href="https://github.com/favdevtech" target="_blank" style="display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    width: 50px;
-                    height: 50px;"
-                        class="p-3 mx-3 rounded-full bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 text-2xl text-gray-700 dark:text-gray-300">
+                    <a href="#projects"
+                        class="inline-flex items-center px-8 py-3 text-base font-medium rounded-full text-primary bg-white dark:bg-slate-800 border border-primary/30 hover:bg-primary/5 dark:hover:bg-slate-700 transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-1">
+                        <i class="fas fa-code mr-2"></i> View Projects
+                    </a>
+                    <a href="https://github.com/favdevtech" target="_blank"
+                        class="p-3 rounded-full bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 hover:-translate-y-1 hover:scale-110 hover:shadow-lg transition-all duration-300 text-2xl text-gray-700 dark:text-gray-300">
                         <i class="fab fa-github"></i>
                     </a>
-                    <a href="mailto:favdev001@gmail.com" style="display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    width: 50px;
-                    height: 50px;"
-                        class="p-3 rounded-full bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 text-2xl text-red-500">
+                    <a href="mailto:favdev001@gmail.com"
+                        class="p-3 rounded-full bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 hover:-translate-y-1 hover:scale-110 hover:shadow-lg transition-all duration-300 text-2xl text-red-500">
                         <i class="fas fa-envelope"></i>
                     </a>
                 </div>
@@ -285,96 +632,122 @@
     <!-- Experience Section -->
     <section id="experience" class="py-20 bg-white dark:bg-slate-900 transition-colors">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center" data-aos="fade-up">Professional <span
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center section-title" data-aos="fade-up">Professional <span
                     class="text-primary">Experience</span></h2>
 
-            <div class="relative border-l-4 border-primary/30 ml-3 md:ml-6 space-y-12">
+            <div class="relative ml-3 md:ml-6 space-y-12">
+                <div id="timeline-line" class="timeline-line absolute left-[10px] md:left-[14px] top-0 w-1 h-full bg-gradient-to-b from-primary via-secondary to-primary/30 rounded-full" aria-hidden="true"></div>
 
-                <!-- TCS -->
+                <!-- Project World Impact -->
                 <div class="relative pl-8 md:pl-12 group" data-aos="fade-right">
                     <!-- Timeline Dot with Animation -->
                     <div
-                        class="absolute -left-[10px] md:-left-[14px] top-4 h-6 w-6 md:h-8 md:w-8 rounded-full bg-primary border-4 border-white dark:border-slate-900 group-hover:scale-125 transition-transform duration-300 shadow-md">
+                        class="timeline-dot absolute -left-[10px] md:-left-[14px] top-4 h-6 w-6 md:h-8 md:w-8 rounded-full bg-primary border-4 border-white dark:border-slate-900 group-hover:scale-125 transition-transform duration-300 shadow-md">
                     </div>
 
                     <!-- Content Card with Hover Effect -->
                     <div
-                        class="p-6 rounded-lg transition-all duration-300 hover:bg-gray-50 dark:hover:bg-slate-800/80 hover:shadow-lg hover:-translate-y-1 border border-transparent hover:border-gray-100 dark:hover:border-slate-700">
+                        class="exp-card p-6 rounded-lg transition-all duration-300 hover:bg-gray-50 dark:hover:bg-slate-800/80 hover:shadow-lg hover:-translate-y-1 border border-transparent hover:border-gray-100 dark:hover:border-slate-700">
                         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
                             <h3
                                 class="text-2xl font-bold text-gray-900 dark:text-white group-hover:text-primary transition-colors">
-                                Seasoned Software Engineer</h3>
+                                Senior Software Engineer</h3>
                             <span
                                 class="inline-block px-3 py-1 text-sm font-semibold text-primary bg-blue-100 dark:bg-blue-900/30 rounded-full mt-2 sm:mt-0">
-                                2022 – Present</span>
+                                2022 – 2025</span>
                         </div>
                         <h4 class="text-lg font-semibold text-gray-600 dark:text-gray-400 mb-4">
-                            Upwork | Remote</h4>
+                            Project World Impact | United States</h4>
                         <ul class="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-300">
-                            <li>Designed and developed end-to-end legal-tech platforms using
-                                Laravel and Vue.js.</li>
-                            <li>Engineered multi-tenant architecture with RBAC, user onboarding
-                                flows, and payment integrations.</li>
-                            <li>Migrated existing apps to modular monorepo structure to improve
-                                scalability and deployment speed.</li>
-                            <li>Enabled CI/CD with Docker, GitHub Actions, and versioned
-                                deployments.</li>
+                            <li>Developed and maintained full-stack product features for a nonprofit-focused digital platform helping organizations improve online visibility, donor engagement, branding, and fundraising outcomes.</li>
+                            <li>Built scalable frontend modules with Next.js and backend services with Node.js, supporting nonprofit profiles, AI-powered tools, SEO workflows, branding features, and internal administrative operations.</li>
+                            <li>Worked with PostgreSQL for relational data modeling, query optimization, and reliable storage of nonprofit, campaign, user, SEO, and AI-related platform data.</li>
+                            <li>Built and enhanced AI-powered nonprofit tools for content generation, operational assistance, donor communication support, and nonprofit marketing workflows.</li>
+                            <li>Developed SEO-focused product functionality, including nonprofit SEO checker tools, website analysis flows, optimization recommendations, and reporting interfaces.</li>
+                            <li>Contributed to PWI Brands features supporting nonprofit identity, digital presence, messaging, campaign presentation, and brand consistency.</li>
+                            <li>Supported production infrastructure on AWS using ECS, EC2, and S3, improving scalability, asset management, and application reliability.</li>
+                            <li>Collaborated with stakeholders to translate nonprofit marketing, branding, SEO, and AI automation requirements into reliable, production-ready software features.</li>
                         </ul>
                     </div>
                 </div>
 
-                <!-- OmniXM -->
+                <!-- Qubicles -->
                 <div class="relative pl-8 md:pl-12 group" data-aos="fade-right" data-aos-delay="100">
                     <div
-                        class="absolute -left-[10px] md:-left-[14px] top-4 h-6 w-6 md:h-8 md:w-8 rounded-full bg-secondary border-4 border-white dark:border-slate-900 group-hover:scale-125 transition-transform duration-300 shadow-md">
+                        class="timeline-dot absolute -left-[10px] md:-left-[14px] top-4 h-6 w-6 md:h-8 md:w-8 rounded-full bg-secondary border-4 border-white dark:border-slate-900 group-hover:scale-125 transition-transform duration-300 shadow-md">
                     </div>
 
                     <div
-                        class="p-6 rounded-lg transition-all duration-300 hover:bg-gray-50 dark:hover:bg-slate-800/80 hover:shadow-lg hover:-translate-y-1 border border-transparent hover:border-gray-100 dark:hover:border-slate-700">
+                        class="exp-card p-6 rounded-lg transition-all duration-300 hover:bg-gray-50 dark:hover:bg-slate-800/80 hover:shadow-lg hover:-translate-y-1 border border-transparent hover:border-gray-100 dark:hover:border-slate-700">
                         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
                             <h3
                                 class="text-2xl font-bold text-gray-900 dark:text-white group-hover:text-secondary transition-colors">
                                 Blockchain and AI Developer</h3>
                             <span
                                 class="inline-block px-3 py-1 text-sm font-semibold text-secondary bg-purple-100 dark:bg-purple-900/30 rounded-full mt-2 sm:mt-0">
-                                2020 - 2022</span>
+                                2020 – 2022</span>
                         </div>
-                        <h4 class="text-lg font-semibold text-gray-600 dark:text-gray-400 mb-4">Qubicles | U.S</h4>
+                        <h4 class="text-lg font-semibold text-gray-600 dark:text-gray-400 mb-4">Qubicles | United States</h4>
                         <ul class="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-300">
-                            <li>Smart contract analysis, blockchain data analytics.
-                            </li>
-                            <li>Developed wax wallet, integrated with MetaMusk.
-                            </li>
-                            <li>Created document automation tools, case timelines, and integrated NLP-based contract
-                                parsing</li>
+                            <li>Developed blockchain and AI-enabled solutions involving wallet functionality, smart contract analysis, blockchain data analytics, and document intelligence.</li>
+                            <li>Built WAX wallet workflows and integrated Web3 functionality, including MetaMask-related wallet interactions and blockchain transaction flows.</li>
+                            <li>Created NLP-based contract parsing tools to extract, structure, and process legal document data for automation and analytics use cases.</li>
+                            <li>Developed backend services for AI-assisted legal workflows, document automation, structured data processing, and API-based integrations.</li>
                         </ul>
                     </div>
                 </div>
 
-                <div class="relative pl-8 md:pl-12 group" data-aos="fade-right" data-aos-delay="100">
+                <!-- Upwork -->
+                <div class="relative pl-8 md:pl-12 group" data-aos="fade-right" data-aos-delay="150">
                     <div
-                        class="absolute -left-[10px] md:-left-[14px] top-4 h-6 w-6 md:h-8 md:w-8 rounded-full bg-secondary border-4 border-white dark:border-slate-900 group-hover:scale-125 transition-transform duration-300 shadow-md">
+                        class="timeline-dot absolute -left-[10px] md:-left-[14px] top-4 h-6 w-6 md:h-8 md:w-8 rounded-full bg-primary border-4 border-white dark:border-slate-900 group-hover:scale-125 transition-transform duration-300 shadow-md">
                     </div>
 
                     <div
-                        class="p-6 rounded-lg transition-all duration-300 hover:bg-gray-50 dark:hover:bg-slate-800/80 hover:shadow-lg hover:-translate-y-1 border border-transparent hover:border-gray-100 dark:hover:border-slate-700">
+                        class="exp-card p-6 rounded-lg transition-all duration-300 hover:bg-gray-50 dark:hover:bg-slate-800/80 hover:shadow-lg hover:-translate-y-1 border border-transparent hover:border-gray-100 dark:hover:border-slate-700">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+                            <h3
+                                class="text-2xl font-bold text-gray-900 dark:text-white group-hover:text-primary transition-colors">
+                                Seasoned Web Developer</h3>
+                            <span
+                                class="inline-block px-3 py-1 text-sm font-semibold text-primary bg-blue-100 dark:bg-blue-900/30 rounded-full mt-2 sm:mt-0">
+                                2018 – 2020</span>
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-600 dark:text-gray-400 mb-4">
+                            Upwork | Remote</h4>
+                        <ul class="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-300">
+                            <li>Designed and developed end-to-end legal-tech and SaaS platforms using Laravel, Vue.js, React, Node.js, and modern cloud-based development practices.</li>
+                            <li>Built document management, workflow automation, client-facing product features, onboarding flows, RBAC, payment integrations, and secure operational tools.</li>
+                            <li>Engineered scalable multi-tenant architecture and modular monorepo structures to improve maintainability, deployment speed, and long-term product scalability.</li>
+                            <li>Implemented CI/CD workflows with Docker, GitHub Actions, and versioned deployments to make releases more predictable and easier to roll back.</li>
+                            <li>Collaborated directly with clients to translate business requirements into secure, maintainable full-stack solutions across frontend, backend, database, and infrastructure layers.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Thecodingmachine -->
+                <div class="relative pl-8 md:pl-12 group" data-aos="fade-right" data-aos-delay="100">
+                    <div
+                        class="timeline-dot absolute -left-[10px] md:-left-[14px] top-4 h-6 w-6 md:h-8 md:w-8 rounded-full bg-secondary border-4 border-white dark:border-slate-900 group-hover:scale-125 transition-transform duration-300 shadow-md">
+                    </div>
+
+                    <div
+                        class="exp-card p-6 rounded-lg transition-all duration-300 hover:bg-gray-50 dark:hover:bg-slate-800/80 hover:shadow-lg hover:-translate-y-1 border border-transparent hover:border-gray-100 dark:hover:border-slate-700">
                         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
                             <h3
                                 class="text-2xl font-bold text-gray-900 dark:text-white group-hover:text-secondary transition-colors">
-                                Full Stack developer</h3>
+                                Full Stack Developer</h3>
                             <span
                                 class="inline-block px-3 py-1 text-sm font-semibold text-secondary bg-purple-100 dark:bg-purple-900/30 rounded-full mt-2 sm:mt-0">
-                                2015 - 2019</span>
+                                2015 – 2018</span>
                         </div>
                         <h4 class="text-lg font-semibold text-gray-600 dark:text-gray-400 mb-4">Thecodingmachine |
-                            France</h4>
+                            Hong Kong</h4>
                         <ul class="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-300">
-                            <li>Led modernization of web apps using React.js, Next.js, and GraphQL with server-side
-                                rendering.
-                            </li>
-                            <li>Migrated legacy monoliths to containerized microservices with Node.js, .NET Core, and
-                                Python on AWS EKS.
-                            </li>
+                            <li>Led modernization of web applications using React.js, Next.js, GraphQL, Node.js, Python, .NET Core, and cloud-native deployment practices.</li>
+                            <li>Migrated legacy monolithic systems into containerized microservices with Docker, Kubernetes, and AWS EKS to improve scalability and release reliability.</li>
+                            <li>Developed and maintained full-stack features across frontend, backend, API, database, and infrastructure layers for production applications.</li>
+                            <li>Improved code quality through modular architecture, clean coding practices, documentation, peer reviews, and Scrum-based delivery workflows.</li>
                         </ul>
                     </div>
                 </div>
@@ -386,13 +759,13 @@
     <!-- Projects Section -->
     <section id="projects" class="py-20 bg-gray-50 dark:bg-slate-800/50 transition-colors">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center" data-aos="fade-up">Featured <span
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center section-title" data-aos="fade-up">Featured <span
                     class="text-secondary">Projects</span></h2>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
                 <!-- Angular Expense Tracker -->
-                <div class="project-card group bg-white dark:bg-slate-900 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 dark:border-slate-700 flex flex-col h-full hover:border-primary/30"
+                <div class="project-card relative group bg-white dark:bg-slate-900 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 dark:border-slate-700 flex flex-col h-full hover:border-primary/30"
                     data-aos="fade-up">
                     <div class="h-48 overflow-hidden relative">
                         <img src="./img/wax.png" alt="WAX wallet"
@@ -419,7 +792,7 @@
                 </div>
 
                 <!-- Rentify -->
-                <div class="project-card group bg-white dark:bg-slate-900 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 dark:border-slate-700 flex flex-col h-full hover:border-secondary/30"
+                <div class="project-card relative group bg-white dark:bg-slate-900 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 dark:border-slate-700 flex flex-col h-full hover:border-secondary/30"
                     data-aos="fade-up" data-aos-delay="100">
                     <div class="h-48 overflow-hidden relative">
                         <img src="https://repository-images.githubusercontent.com/805682747/b8af147c-1744-4b82-a183-16f2fd5816da"
@@ -447,7 +820,7 @@
                 </div>
 
                 <!-- Django Chat App -->
-                <div class="project-card group bg-white dark:bg-slate-900 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 dark:border-slate-700 flex flex-col h-full hover:border-purple-500/30"
+                <div class="project-card relative group bg-white dark:bg-slate-900 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 dark:border-slate-700 flex flex-col h-full hover:border-purple-500/30"
                     data-aos="fade-up" data-aos-delay="200">
                     <!-- Designed Thumbnail Composition -->
                     <div
@@ -488,7 +861,7 @@
                 </div>
 
 
-                <div class="project-card group bg-white dark:bg-slate-900 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 dark:border-slate-700 flex flex-col h-full hover:border-pink-500/30"
+                <div class="project-card relative group bg-white dark:bg-slate-900 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 dark:border-slate-700 flex flex-col h-full hover:border-pink-500/30"
                     data-aos="fade-up">
                     <div class="h-48 overflow-hidden relative">
                         <img src="./img/pic14.png" alt="sotopia mobile app"
@@ -517,7 +890,7 @@
                 </div>
 
                 <!-- Result Automation -->
-                <div class="project-card group bg-white dark:bg-slate-900 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 dark:border-slate-700 flex flex-col h-full hover:border-blue-500/30"
+                <div class="project-card relative group bg-white dark:bg-slate-900 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 dark:border-slate-700 flex flex-col h-full hover:border-blue-500/30"
                     data-aos="fade-up" data-aos-delay="100">
                     <div class="h-48 overflow-hidden relative">
                         <img src="https://repository-images.githubusercontent.com/622539801/29a04933-716a-47b2-8e1c-1162d58bc5be"
@@ -544,7 +917,7 @@
                 </div>
 
                 <!-- MedVista (Freelance) -->
-                <div class="project-card group bg-white dark:bg-slate-900 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 dark:border-slate-700 flex flex-col h-full hover:border-teal-500/30"
+                <div class="project-card relative group bg-white dark:bg-slate-900 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 dark:border-slate-700 flex flex-col h-full hover:border-teal-500/30"
                     data-aos="fade-up" data-aos-delay="200">
                     <div
                         class="h-48 bg-gradient-to-r from-emerald-500 to-teal-600 flex items-center justify-center relative overflow-hidden">
@@ -581,8 +954,31 @@
     <!-- Skills Section -->
     <section id="skills" class="py-20 bg-white dark:bg-slate-900 transition-colors">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center" data-aos="fade-up">Technical <span
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 text-center section-title" data-aos="fade-up">Technical <span
                     class="text-primary">Skills</span></h2>
+            <p class="text-center text-gray-500 dark:text-gray-400 mb-10 max-w-xl mx-auto" data-aos="fade-up" data-aos-delay="50">
+                Core technologies I use to build scalable, production-ready software
+            </p>
+
+            <!-- Animated skill bars -->
+            <div class="max-w-3xl mx-auto mb-12 space-y-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="skill-bar-item">
+                    <div class="flex justify-between text-sm mb-1.5"><span class="font-medium">Full-Stack Development</span><span class="text-primary font-semibold">95%</span></div>
+                    <div class="skill-bar-track"><div class="skill-bar-fill" data-fill="95"></div></div>
+                </div>
+                <div class="skill-bar-item">
+                    <div class="flex justify-between text-sm mb-1.5"><span class="font-medium">Cloud & DevOps</span><span class="text-secondary font-semibold">88%</span></div>
+                    <div class="skill-bar-track"><div class="skill-bar-fill" data-fill="88"></div></div>
+                </div>
+                <div class="skill-bar-item">
+                    <div class="flex justify-between text-sm mb-1.5"><span class="font-medium">AI & Automation</span><span class="text-cyan-500 font-semibold">85%</span></div>
+                    <div class="skill-bar-track"><div class="skill-bar-fill" data-fill="85"></div></div>
+                </div>
+                <div class="skill-bar-item">
+                    <div class="flex justify-between text-sm mb-1.5"><span class="font-medium">System Architecture</span><span class="text-purple-500 font-semibold">90%</span></div>
+                    <div class="skill-bar-track"><div class="skill-bar-fill" data-fill="90"></div></div>
+                </div>
+            </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
 
@@ -593,28 +989,28 @@
                         Languages</h3>
                     <div class="grid grid-cols-2 gap-4">
                         <div
-                            class="flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-2 group cursor-default">
+                            class="skill-icon-card flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg group cursor-default">
                             <i
-                                class="fab fa-java text-3xl text-orange-600 mb-2 group-hover:scale-110 transition-transform"></i>
-                            <span class="text-sm font-medium group-hover:text-primary transition-colors">Java</span>
+                                class="fab fa-js text-3xl text-yellow-400 mb-2 group-hover:scale-110 transition-transform"></i>
+                            <span class="text-sm font-medium group-hover:text-primary transition-colors">JavaScript</span>
                         </div>
                         <div
-                            class="flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-2 group cursor-default">
+                            class="skill-icon-card flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg group cursor-default">
+                            <i
+                                class="fas fa-code text-3xl text-blue-600 mb-2 group-hover:scale-110 transition-transform"></i>
+                            <span class="text-sm font-medium group-hover:text-primary transition-colors">TypeScript</span>
+                        </div>
+                        <div
+                            class="skill-icon-card flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg group cursor-default">
+                            <i
+                                class="fab fa-php text-3xl text-indigo-500 mb-2 group-hover:scale-110 transition-transform"></i>
+                            <span class="text-sm font-medium group-hover:text-primary transition-colors">PHP</span>
+                        </div>
+                        <div
+                            class="skill-icon-card flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg group cursor-default">
                             <i
                                 class="fab fa-python text-3xl text-yellow-500 mb-2 group-hover:scale-110 transition-transform"></i>
                             <span class="text-sm font-medium group-hover:text-primary transition-colors">Python</span>
-                        </div>
-                        <div
-                            class="flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-2 group cursor-default">
-                            <i
-                                class="fas fa-code text-3xl text-blue-600 mb-2 group-hover:scale-110 transition-transform"></i>
-                            <span class="text-sm font-medium group-hover:text-primary transition-colors">C++</span>
-                        </div>
-                        <div
-                            class="flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-2 group cursor-default">
-                            <i
-                                class="fab fa-js text-3xl text-yellow-400 mb-2 group-hover:scale-110 transition-transform"></i>
-                            <span class="text-sm font-medium group-hover:text-primary transition-colors">JS</span>
                         </div>
                     </div>
                 </div>
@@ -626,30 +1022,28 @@
                             class="fas fa-server text-secondary"></i> Backend & DB</h3>
                     <div class="grid grid-cols-2 gap-4">
                         <div
-                            class="flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-2 group cursor-default">
+                            class="skill-icon-card flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg group cursor-default">
                             <i
-                                class="fas fa-leaf text-3xl text-green-500 mb-2 group-hover:scale-110 transition-transform"></i>
-                            <span class="text-sm font-medium group-hover:text-secondary transition-colors">Spring
-                                Boot</span>
+                                class="fab fa-laravel text-3xl text-red-500 mb-2 group-hover:scale-110 transition-transform"></i>
+                            <span class="text-sm font-medium group-hover:text-secondary transition-colors">Laravel</span>
                         </div>
                         <div
-                            class="flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-2 group cursor-default">
+                            class="skill-icon-card flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg group cursor-default">
                             <i
-                                class="fas fa-pepper-hot text-3xl text-gray-500 mb-2 group-hover:scale-110 transition-transform"></i>
-                            <span class="text-sm font-medium group-hover:text-secondary transition-colors">Flask</span>
+                                class="fab fa-node-js text-3xl text-green-500 mb-2 group-hover:scale-110 transition-transform"></i>
+                            <span class="text-sm font-medium group-hover:text-secondary transition-colors">Node.js</span>
                         </div>
                         <div
-                            class="flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-2 group cursor-default">
+                            class="skill-icon-card flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg group cursor-default">
                             <i
                                 class="fas fa-database text-3xl text-blue-400 mb-2 group-hover:scale-110 transition-transform"></i>
-                            <span class="text-sm font-medium group-hover:text-blue-500 transition-colors">MySQL</span>
+                            <span class="text-sm font-medium group-hover:text-blue-500 transition-colors">PostgreSQL</span>
                         </div>
                         <div
-                            class="flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-2 group cursor-default">
+                            class="skill-icon-card flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg group cursor-default">
                             <i
-                                class="fas fa-server text-3xl text-blue-600 mb-2 group-hover:scale-110 transition-transform"></i>
-                            <span
-                                class="text-sm font-medium group-hover:text-blue-600 transition-colors">PostgreSQL</span>
+                                class="fas fa-layer-group text-3xl text-purple-500 mb-2 group-hover:scale-110 transition-transform"></i>
+                            <span class="text-sm font-medium group-hover:text-blue-600 transition-colors">Microservices</span>
                         </div>
                     </div>
                 </div>
@@ -661,25 +1055,25 @@
                             class="fas fa-laptop-code text-pink-500"></i> Frontend</h3>
                     <div class="grid grid-cols-2 gap-4">
                         <div
-                            class="flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-2 group cursor-default">
+                            class="skill-icon-card flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg group cursor-default">
                             <i
-                                class="fab fa-angular text-3xl text-red-600 mb-2 group-hover:scale-110 transition-transform"></i>
-                            <span class="text-sm font-medium group-hover:text-pink-500 transition-colors">Angular</span>
+                                class="fab fa-react text-3xl text-cyan-400 mb-2 group-hover:scale-110 transition-transform"></i>
+                            <span class="text-sm font-medium group-hover:text-pink-500 transition-colors">React</span>
                         </div>
                         <div
-                            class="flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-2 group cursor-default">
+                            class="skill-icon-card flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg group cursor-default">
                             <i
-                                class="fab fa-html5 text-3xl text-orange-500 mb-2 group-hover:scale-110 transition-transform"></i>
-                            <span class="text-sm font-medium group-hover:text-pink-500 transition-colors">HTML5</span>
+                                class="fab fa-vuejs text-3xl text-green-500 mb-2 group-hover:scale-110 transition-transform"></i>
+                            <span class="text-sm font-medium group-hover:text-pink-500 transition-colors">Vue</span>
                         </div>
                         <div
-                            class="flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-2 group cursor-default">
+                            class="skill-icon-card flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg group cursor-default">
                             <i
-                                class="fab fa-css3-alt text-3xl text-blue-500 mb-2 group-hover:scale-110 transition-transform"></i>
-                            <span class="text-sm font-medium group-hover:text-pink-500 transition-colors">CSS3</span>
+                                class="fas fa-bolt text-3xl text-gray-600 mb-2 group-hover:scale-110 transition-transform"></i>
+                            <span class="text-sm font-medium group-hover:text-pink-500 transition-colors">Next.js</span>
                         </div>
                         <div
-                            class="flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-2 group cursor-default">
+                            class="skill-icon-card flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg group cursor-default">
                             <i
                                 class="fab fa-css3 text-3xl text-cyan-400 mb-2 group-hover:scale-110 transition-transform"></i>
                             <span
@@ -695,25 +1089,25 @@
                             class="fas fa-database text-green-500"></i> Tools & Cloud</h3>
                     <div class="grid grid-cols-2 gap-4">
                         <div
-                            class="flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-2 group cursor-default">
+                            class="skill-icon-card flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg group cursor-default">
                             <i
                                 class="fab fa-aws text-3xl text-orange-500 mb-2 group-hover:scale-110 transition-transform"></i>
                             <span class="text-sm font-medium group-hover:text-orange-500 transition-colors">AWS</span>
                         </div>
                         <div
-                            class="flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-2 group cursor-default">
+                            class="skill-icon-card flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg group cursor-default">
                             <i
                                 class="fab fa-git-alt text-3xl text-red-500 mb-2 group-hover:scale-110 transition-transform"></i>
                             <span class="text-sm font-medium group-hover:text-green-500 transition-colors">Git</span>
                         </div>
                         <div
-                            class="flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-2 group cursor-default">
+                            class="skill-icon-card flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg group cursor-default">
                             <i
                                 class="fab fa-docker text-3xl text-blue-500 mb-2 group-hover:scale-110 transition-transform"></i>
                             <span class="text-sm font-medium group-hover:text-green-500 transition-colors">Docker</span>
                         </div>
                         <div
-                            class="flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-2 group cursor-default">
+                            class="skill-icon-card flex flex-col items-center p-3 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-lg group cursor-default">
                             <i
                                 class="fab fa-linux text-3xl text-indigo-500 mb-2 group-hover:scale-110 transition-transform"></i>
                             <span class="text-sm font-medium group-hover:text-secondary transition-colors">Linux</span>
@@ -740,7 +1134,7 @@
                             class="bg-white dark:bg-slate-900 p-6 rounded-lg shadow-md border-l-4 border-primary hover:shadow-lg transition-shadow duration-300 hover:bg-gray-50 dark:hover:bg-slate-800">
                             <div class="flex justify-between items-start">
                                 <div>
-                                    <h3 class="text-xl font-bold">B-Tech (Computer Science)</h3>
+                                    <h3 class="text-xl font-bold">Bachelor of Computer Science</h3>
                                     <p class="text-gray-600 dark:text-gray-400">The University of Hong Kong</p>
                                 </div>
                             </div>
@@ -749,58 +1143,59 @@
                     </div>
                 </div>
 
-                <!-- Achievements -->
+                <!-- Contact -->
                 <div data-aos="fade-left">
                     <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
-                        <i class="fas fa-trophy text-yellow-500"></i> Contact Me
+                        <i class="fas fa-address-card text-yellow-500"></i> Contact
                     </h2>
                     <div class="space-y-4">
-                        <div
-                            class="flex items-center gap-4 bg-white dark:bg-slate-900 p-4 rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-x-[-10px] cursor-default">
+                        <a href="https://wa.me/18545501377" target="_blank" rel="noopener noreferrer"
+                            class="flex items-center gap-4 bg-white dark:bg-slate-900 p-4 rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-x-[-10px]">
                             <div
-                                class="h-10 w-10 rounded-full bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center text-yellow-600 text-lg">
-                                <i class="fas fa-star"></i>
+                                class="h-10 w-10 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600 text-lg shrink-0">
+                                <i class="fab fa-whatsapp"></i>
                             </div>
                             <div>
-                                <h4 class="font-bold">WhatsApp: +380 66 896 7853</h4>
-
+                                <p class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">WhatsApp</p>
+                                <h4 class="font-bold text-gray-900 dark:text-white">+1 (854) 550-1377</h4>
                             </div>
-                        </div>
+                        </a>
 
-                        <div
-                            class="flex items-center gap-4 bg-white dark:bg-slate-900 p-4 rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-x-[-10px] cursor-default">
+                        <a href="https://t.me/Leo_Collabyou" target="_blank" rel="noopener noreferrer"
+                            class="flex items-center gap-4 bg-white dark:bg-slate-900 p-4 rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-x-[-10px]">
                             <div
-                                class="h-10 w-10 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600 text-lg">
-                                <i class="fas fa-code-branch"></i>
+                                class="h-10 w-10 rounded-full bg-sky-100 dark:bg-sky-900/30 flex items-center justify-center text-sky-600 text-lg shrink-0">
+                                <i class="fab fa-telegram"></i>
                             </div>
                             <div>
-                                <h4 class="font-bold">Telegram: @Leo_Collabyou</h4>
+                                <p class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">Telegram</p>
+                                <h4 class="font-bold text-gray-900 dark:text-white">@Leo_Collabyou</h4>
                             </div>
-                        </div>
+                        </a>
 
-                        <div
-                            class="flex items-center gap-4 bg-white dark:bg-slate-900 p-4 rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-x-[-10px] cursor-default">
+                        <a href="mailto:favdev001@gmail.com"
+                            class="flex items-center gap-4 bg-white dark:bg-slate-900 p-4 rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-x-[-10px]">
                             <div
-                                class="h-10 w-10 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 text-lg">
-                                <i class="fas fa-certificate"></i>
+                                class="h-10 w-10 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 text-lg shrink-0">
+                                <i class="fas fa-envelope"></i>
                             </div>
                             <div>
-                                <h4 class="font-bold">Discord: leo.collabyou</h4>
-
+                                <p class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">Email</p>
+                                <h4 class="font-bold">favdev001@gmail.com</h4>
                             </div>
-                        </div>
+                        </a>
 
-                        <div
-                            class="flex items-center gap-4 bg-white dark:bg-slate-900 p-4 rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-x-[-10px] cursor-default">
+                        <a href="https://github.com/favdevtech" target="_blank" rel="noopener noreferrer"
+                            class="flex items-center gap-4 bg-white dark:bg-slate-900 p-4 rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-x-[-10px]">
                             <div
-                                class="h-10 w-10 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 text-lg">
-                                <i class="fas fa-certificate"></i>
+                                class="h-10 w-10 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 text-lg shrink-0">
+                                <i class="fab fa-github"></i>
                             </div>
                             <div>
-                                <h4 class="font-bold">Teams: live:.cid.5f49daa5721f5d2d</h4>
-
+                                <p class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">GitHub</p>
+                                <h4 class="font-bold text-gray-900 dark:text-white">github.com/favdevtech</h4>
                             </div>
-                        </div>
+                        </a>
                     </div>
                 </div>
 
@@ -809,6 +1204,12 @@
     </section>
 
 
+    <!-- Back to top -->
+    <button id="back-to-top" aria-label="Back to top"
+        class="fixed bottom-8 right-8 z-50 p-3 rounded-full bg-primary text-white shadow-lg hover:bg-blue-600 hover:scale-110 transition-all duration-300">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
     <!-- Footer -->
     <footer class="bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-slate-800 py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -816,20 +1217,23 @@
             <p class="text-gray-600 dark:text-gray-400 mb-8 max-w-lg mx-auto">Currently open for new opportunities.
                 Whether you have a question or just want to say hi, I'll try my best to get back to you!</p>
 
-            <div class="flex justify-center gap-6 mb-8">
-                <a href="https://github.com/favdevtech"
+            <div class="flex justify-center flex-wrap gap-6 mb-8">
+                <a href="https://github.com/favdevtech" target="_blank" rel="noopener noreferrer"
                     class="text-gray-400 hover:text-primary transition-all duration-300 text-xl transform hover:scale-125"><i
                         class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/devnamdev/"
-                    class="text-gray-400 hover:text-blue-600 transition-all duration-300 text-xl transform hover:scale-125"><i
-                        class="fab fa-linkedin"></i></a>
-                <a href="https://www.instagram.com/dev_namdev813/"
-                    class="text-gray-400 hover:text-pink-600 transition-all duration-300 text-xl transform hover:scale-125"><i
-                        class="fab fa-instagram"></i></a>
+                <a href="mailto:favdev001@gmail.com"
+                    class="text-gray-400 hover:text-red-500 transition-all duration-300 text-xl transform hover:scale-125"><i
+                        class="fas fa-envelope"></i></a>
+                <a href="https://wa.me/18545501377" target="_blank" rel="noopener noreferrer"
+                    class="text-gray-400 hover:text-green-500 transition-all duration-300 text-xl transform hover:scale-125"><i
+                        class="fab fa-whatsapp"></i></a>
+                <a href="https://t.me/Leo_Collabyou" target="_blank" rel="noopener noreferrer"
+                    class="text-gray-400 hover:text-sky-500 transition-all duration-300 text-xl transform hover:scale-125"><i
+                        class="fab fa-telegram"></i></a>
             </div>
 
             <p class="text-sm text-gray-500 dark:text-gray-600">
-                &copy; 2025 favdev tech. All rights reserved. <br>
+                &copy; 2026 Leo Chen. All rights reserved. <br>
                 Built with HTML, Tailwind CSS & Magic.
             </p>
         </div>
@@ -842,10 +1246,162 @@
     <script>
         AOS.init({
             once: true,
-            offset: 100,
-            duration: 800,
+            offset: 80,
+            duration: 700,
             easing: 'ease-out-cubic',
         });
+
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Typing effect for hero role
+        const roles = [
+            'Senior Full-Stack Engineer',
+            'Cloud & DevOps Specialist',
+            'AI/LLM Integration Developer',
+            'SaaS Platform Architect',
+            'Blockchain & Web3 Developer'
+        ];
+        const typedEl = document.getElementById('typed-role');
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function typeRole() {
+            if (!typedEl || prefersReducedMotion) {
+                if (typedEl) typedEl.textContent = roles[0];
+                return;
+            }
+
+            const current = roles[roleIndex];
+            typedEl.textContent = current.substring(0, charIndex);
+
+            if (!isDeleting && charIndex === current.length) {
+                setTimeout(() => { isDeleting = true; typeRole(); }, 2000);
+                return;
+            }
+            if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+            }
+
+            charIndex += isDeleting ? -1 : 1;
+            setTimeout(typeRole, isDeleting ? 40 : 80);
+        }
+        typeRole();
+
+        // Scroll progress bar
+        const scrollProgress = document.getElementById('scroll-progress');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            if (scrollProgress) scrollProgress.style.width = progress + '%';
+        }, { passive: true });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar?.classList.add('nav-scrolled');
+            } else {
+                navbar?.classList.remove('nav-scrolled');
+            }
+        }, { passive: true });
+
+        // Back to top
+        const backToTop = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                backToTop?.classList.add('visible');
+            } else {
+                backToTop?.classList.remove('visible');
+            }
+        }, { passive: true });
+        backToTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Counter animation
+        function animateCounter(el) {
+            const target = parseInt(el.dataset.target, 10);
+            const duration = 1500;
+            const start = performance.now();
+
+            function update(now) {
+                const elapsed = now - start;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent = Math.floor(eased * target);
+                if (progress < 1) requestAnimationFrame(update);
+                else el.textContent = target;
+            }
+            requestAnimationFrame(update);
+        }
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(entry.target);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('.counter').forEach(c => counterObserver.observe(c));
+
+        // Timeline line draw
+        const timelineLine = document.getElementById('timeline-line');
+        const timelineObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    timelineLine?.classList.add('visible');
+                    timelineObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+        if (timelineLine) timelineObserver.observe(timelineLine.parentElement);
+
+        // Skill bar animation
+        const skillBarsContainer = document.querySelector('#skills .space-y-4');
+        if (skillBarsContainer) {
+            const skillBarObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                            bar.style.setProperty('--fill', bar.dataset.fill + '%');
+                            bar.classList.add('animated');
+                        });
+                        skillBarObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.3 });
+            skillBarObserver.observe(skillBarsContainer);
+        }
+
+        // Section title underline
+        const titleObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    titleObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('.section-title').forEach(t => titleObserver.observe(t));
+
+        // Active nav link highlight
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('nav a[href^="#"]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const top = section.offsetTop - 100;
+                if (window.scrollY >= top) current = section.getAttribute('id');
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('text-primary', 'font-bold');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('text-primary', 'font-bold');
+                }
+            });
+        }, { passive: true });
     </script>
 
     <!-- Mobile Menu, Theme Logic & Contact Form -->
